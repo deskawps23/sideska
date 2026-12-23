@@ -1,5 +1,5 @@
 const firebaseConfig = {
-  apiKey: "AIzaSyAHGLNVtubgL41YZuZL3I4QwqUR6NBNfqQ",
+  apiKey: "AIzaSyCkavNYNV4dWSozYbmCvbgNGci2D3Mb424",
   authDomain: "si-deska-wps.firebaseapp.com",
   databaseURL: "https://si-deska-wps-default-rtdb.firebaseio.com",
   projectId: "si-deska-wps",
