@@ -44,36 +44,64 @@ document.addEventListener("DOMContentLoaded", () => {
 // --- SIDESKA DATA ENGINE ---
 const SIDESKA_TABLE = "data_sideska";
 
-async function muatDashboardSideska() {
-  if (!supabaseClient) return;
-  const targets = Array.from(document.querySelectorAll("section, div, article")).filter((el) =>
-    /dashboard/i.test(el.textContent || "") && el.children.length > 0 && el.children.length < 15
+function temukanWadahDashboard() {
+  const nodes = Array.from(document.querySelectorAll("div, section, article, main"));
+  const emptyNode = nodes.find((el) =>
+    /belum ada data/i.test(el.textContent || "") && (el.textContent || "").length < 400
   );
+  if (emptyNode) {
+    return emptyNode.closest("section, article, div") || emptyNode;
+  }
+  const heading = Array.from(document.querySelectorAll("h1, h2, h3, h4")).find((h) =>
+    /dashboard/i.test(h.textContent || "")
+  );
+  return heading ? heading.parentElement : null;
+}
+
+async function muatDashboardSideska() {
+  const box = temukanWadahDashboard();
+  if (!supabaseClient) {
+    if (box) {
+      box.innerHTML = `<h2>Dashboard</h2><p>Supabase client belum siap.</p>`;
+    }
+    return;
+  }
+
   const { data, error } = await supabaseClient
     .from(SIDESKA_TABLE)
-    .select("*").order("id", { ascending: false });
+    .select("*")
+    .order("id", { ascending: false });
 
   if (error) {
     console.error("Gagal memuat data Dashboard:", error.message);
+    if (box) {
+      box.innerHTML = `<h2>Dashboard</h2><p>Gagal memuat data: ${error.message}</p>`;
+    }
     return;
   }
-  if (!data || data.length === 0) return;
 
-  const box = targets.find((el) => /belum ada data/i.test(el.textContent || "")) || targets[0];
   if (!box) return;
 
-  const rowsHtml = data.map((row) => `
+  if (!data || data.length === 0) {
+    box.innerHTML = `<h2>Dashboard</h2><p>Belum ada data. Ajak teman-teman mengisi! 🚀</p>`;
+    return;
+  }
+
+  const rowsHtml = data
+    .map(
+      (row) => `
     <tr>
       <td style="padding:6px;border:1px solid #444;">${row.sektor ?? "-"}</td>
       <td style="padding:6px;border:1px solid #444;">${row.kecamatan ?? "-"}</td>
       <td style="padding:6px;border:1px solid #444;">${row.desa ?? "-"}</td>
       <td style="padding:6px;border:1px solid #444;">${row.nilai ?? "-"}</td>
       <td style="padding:6px;border:1px solid #444;">${row.pelapor ?? row.nama_pelapor ?? "-"}</td>
-    </tr>
-  `).join("");
+    </tr>`
+    )
+    .join("");
 
   box.innerHTML = `
-    <h3>Dashboard</h3>
+    <h2>Dashboard</h2>
     <p>Total data masuk: <strong>${data.length}</strong></p>
     <div style="overflow-x:auto;">
       <table style="width:100%;border-collapse:collapse;font-size:13px;">
@@ -103,8 +131,12 @@ document.addEventListener("DOMContentLoaded", () => {
   sendBtn.addEventListener("click", async (e) => {
     e.preventDefault();
     const selects = Array.from(document.querySelectorAll("select"));
-    const inputs = Array.from(document.querySelectorAll("input[type=text], input[type=number], input:not([type])")).filter(
-      (i) => !["email", "password"].includes((i.id || "").toLowerCase()) && !["email", "password"].includes((i.type || "").toLowerCase())
+    const inputs = Array.from(
+      document.querySelectorAll("input[type=text], input[type=number], input:not([type])")
+    ).filter(
+      (i) =>
+        !["email", "password"].includes((i.id || "").toLowerCase()) &&
+        !["email", "password"].includes((i.type || "").toLowerCase())
     );
 
     const sektor = selects[0]?.value?.trim() || "";
