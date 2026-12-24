@@ -105,21 +105,254 @@
   ],
   "kode_referensi": {
     "level": [
-      {"kode": "LVL-01", "nama": "Kabupaten"},
-      {"kode": "LVL-02", "nama": "Kecamatan"},
-      {"kode": "LVL-03", "nama": "Desa"},
-      {"kode": "LVL-04", "nama": "RW"},
-      {"kode": "LVL-05", "nama": "RT"}
+      {
+        "kode": "LVL-01",
+        "nama": "Kabupaten"
+      },
+      {
+        "kode": "LVL-02",
+        "nama": "Kecamatan"
+      },
+      {
+        "kode": "LVL-03",
+        "nama": "Desa"
+      },
+      {
+        "kode": "LVL-04",
+        "nama": "RW"
+      },
+      {
+        "kode": "LVL-05",
+        "nama": "RT"
+      }
     ],
     "sektor": [
-      {"kode": "SEK-01", "nama": "Kependudukan"},
-      {"kode": "SEK-02", "nama": "Pendidikan"},
-      {"kode": "SEK-03", "nama": "Kesehatan"},
-      {"kode": "SEK-04", "nama": "Ekonomi"},
-      {"kode": "SEK-05", "nama": "Infrastruktur"},
-      {"kode": "SEK-06", "nama": "Sosial"},
-      {"kode": "SEK-07", "nama": "Pertanian"},
-      {"kode": "SEK-08", "nama": "Kelautan & Perikanan"}
+      {
+        "kode": "SEK-01",
+        "nama": "Kependudukan"
+      },
+      {
+        "kode": "SEK-02",
+        "nama": "Pendidikan"
+      },
+      {
+        "kode": "SEK-03",
+        "nama": "Kesehatan"
+      },
+      {
+        "kode": "SEK-04",
+        "nama": "Ekonomi"
+      },
+      {
+        "kode": "SEK-05",
+        "nama": "Infrastruktur"
+      },
+      {
+        "kode": "SEK-06",
+        "nama": "Sosial"
+      },
+      {
+        "kode": "SEK-07",
+        "nama": "Pertanian"
+      },
+      {
+        "kode": "SEK-08",
+        "nama": "Kelautan & Perikanan"
+      }
     ]
-  }
+  },
+  "sektor": [
+    {
+      "kode": "SEK-01",
+      "nama": "Kependudukan"
+    },
+    {
+      "kode": "SEK-02",
+      "nama": "Pertanian"
+    },
+    {
+      "kode": "SEK-03",
+      "nama": "Perdagangan"
+    },
+    {
+      "kode": "SEK-04",
+      "nama": "Kesehatan"
+    },
+    {
+      "kode": "SEK-05",
+      "nama": "Pendidikan"
+    },
+    {
+      "kode": "SEK-06",
+      "nama": "Ekonomi"
+    },
+    {
+      "kode": "SEK-07",
+      "nama": "Infrastruktur"
+    },
+    {
+      "kode": "SEK-08",
+      "nama": "Sosial"
+    },
+    {
+      "kode": "SEK-09",
+      "nama": "Kelautan & Perikanan"
+    },
+    {
+      "kode": "SEK-10",
+      "nama": "Peternakan"
+    },
+    {
+      "kode": "SEK-11",
+      "nama": "Kehutanan & Perkebunan"
+    },
+    {
+      "kode": "SEK-12",
+      "nama": "Lingkungan Hidup"
+    },
+    {
+      "kode": "SEK-13",
+      "nama": "Kebersihan & Persampahan"
+    },
+    {
+      "kode": "SEK-14",
+      "nama": "Air Bersih & Sanitasi"
+    },
+    {
+      "kode": "SEK-15",
+      "nama": "Energi & Penerangan"
+    },
+    {
+      "kode": "SEK-16",
+      "nama": "Kebencanaan & Mitigasi"
+    },
+    {
+      "kode": "SEK-17",
+      "nama": "UMKM & Industri Rumah Tangga"
+    },
+    {
+      "kode": "SEK-18",
+      "nama": "Ketenagakerjaan"
+    },
+    {
+      "kode": "SEK-19",
+      "nama": "Koperasi & Simpan Pinjam"
+    },
+    {
+      "kode": "SEK-20",
+      "nama": "Ketahanan Pangan"
+    },
+    {
+      "kode": "SEK-21",
+      "nama": "Pariwisata & Ekonomi Kreatif"
+    },
+    {
+      "kode": "SEK-22",
+      "nama": "Transportasi & Logistik Lokal"
+    },
+    {
+      "kode": "SEK-23",
+      "nama": "Aset & Tanah Warga"
+    },
+    {
+      "kode": "SEK-24",
+      "nama": "Bantuan Sosial & Kesejahteraan"
+    },
+    {
+      "kode": "SEK-25",
+      "nama": "Perlindungan Anak & Perempuan"
+    },
+    {
+      "kode": "SEK-26",
+      "nama": "Lansia & Penyandang Disabilitas"
+    },
+    {
+      "kode": "SEK-27",
+      "nama": "Kepemudaan & Karang Taruna"
+    },
+    {
+      "kode": "SEK-28",
+      "nama": "Olahraga"
+    },
+    {
+      "kode": "SEK-29",
+      "nama": "Seni & Budaya Lokal"
+    },
+    {
+      "kode": "SEK-30",
+      "nama": "Keagamaan & Majelis Taklim"
+    },
+    {
+      "kode": "SEK-31",
+      "nama": "Pemberdayaan Keluarga & PKK"
+    },
+    {
+      "kode": "SEK-32",
+      "nama": "Posyandu & Gizi Masyarakat"
+    },
+    {
+      "kode": "SEK-33",
+      "nama": "Administrasi RT/RW & Desa"
+    },
+    {
+      "kode": "SEK-34",
+      "nama": "Keamanan & Ketertiban"
+    },
+    {
+      "kode": "SEK-35",
+      "nama": "Hukum & Advokasi Warga"
+    },
+    {
+      "kode": "SEK-36",
+      "nama": "Komunikasi, Informasi & Digitalisasi"
+    },
+    {
+      "kode": "SEK-37",
+      "nama": "Perumahan & Kawasan Permukiman"
+    },
+    {
+      "kode": "SEK-38",
+      "nama": "Jalan Lingkungan & Drainase"
+    },
+    {
+      "kode": "SEK-39",
+      "nama": "Irigasi & Pengairan"
+    },
+    {
+      "kode": "SEK-40",
+      "nama": "Pasar & Pusat Distribusi"
+    },
+    {
+      "kode": "SEK-41",
+      "nama": "Lembaga Kemasyarakatan"
+    },
+    {
+      "kode": "SEK-42",
+      "nama": "Relawan & Tanggap Darurat"
+    },
+    {
+      "kode": "SEK-43",
+      "nama": "Literasi & Perpustakaan"
+    },
+    {
+      "kode": "SEK-44",
+      "nama": "Pelatihan & Vokasi"
+    },
+    {
+      "kode": "SEK-45",
+      "nama": "Inovasi & Teknologi Tepat Guna"
+    },
+    {
+      "kode": "SEK-46",
+      "nama": "Ruang Terbuka & Fasilitas Umum"
+    },
+    {
+      "kode": "SEK-47",
+      "nama": "Pemantauan Harga Kebutuhan Pokok"
+    },
+    {
+      "kode": "SEK-48",
+      "nama": "Evaluasi & Rekap Data Wilayah"
+    }
+  ]
 }
