@@ -47,7 +47,7 @@ const SIDESKA_TABLE = "data_sideska";
 function temukanWadahDashboard() {
   const nodes = Array.from(document.querySelectorAll("div, section, article, main"));
   const emptyNode = nodes.find((el) =>
-    /belum ada data/i.test(el.textContent || "") && (el.textContent || "").length < 400
+    /belum ada data|total data masuk/i.test(el.textContent || "") && (el.textContent || "").length < 800
   );
   if (emptyNode) {
     return emptyNode.closest("section, article, div") || emptyNode;
@@ -122,6 +122,14 @@ async function muatDashboardSideska() {
 
 document.addEventListener("DOMContentLoaded", () => {
   muatDashboardSideska();
+
+  if (supabaseClient && supabaseClient.auth && typeof supabaseClient.auth.onAuthStateChange === "function") {
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      if (session) {
+        muatDashboardSideska();
+      }
+    });
+  }
 
   const sendBtn = Array.from(document.querySelectorAll("button, input[type=submit]")).find((b) =>
     /kirim data/i.test((b.textContent || b.value || "").trim())
