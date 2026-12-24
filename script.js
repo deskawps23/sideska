@@ -41,3 +41,102 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+// --- SIDESKA DATA ENGINE ---
+const SIDESKA_TABLE = "data_sideska";
+
+async function muatDashboardSideska() {
+  if (!supabaseClient) return;
+  const targets = Array.from(document.querySelectorAll("section, div, article")).filter((el) =>
+    /dashboard/i.test(el.textContent || "") && el.children.length > 0 && el.children.length < 15
+  );
+  const { data, error } = await supabaseClient
+    .from(SIDESKA_TABLE)
+    .select("*").order("id", { ascending: false });
+
+  if (error) {
+    console.error("Gagal memuat data Dashboard:", error.message);
+    return;
+  }
+  if (!data || data.length === 0) return;
+
+  const box = targets.find((el) => /belum ada data/i.test(el.textContent || "")) || targets[0];
+  if (!box) return;
+
+  const rowsHtml = data.map((row) => `
+    <tr>
+      <td style="padding:6px;border:1px solid #444;">${row.sektor ?? "-"}</td>
+      <td style="padding:6px;border:1px solid #444;">${row.kecamatan ?? "-"}</td>
+      <td style="padding:6px;border:1px solid #444;">${row.desa ?? "-"}</td>
+      <td style="padding:6px;border:1px solid #444;">${row.nilai ?? "-"}</td>
+      <td style="padding:6px;border:1px solid #444;">${row.pelapor ?? row.nama_pelapor ?? "-"}</td>
+    </tr>
+  `).join("");
+
+  box.innerHTML = `
+    <h3>Dashboard</h3>
+    <p>Total data masuk: <strong>${data.length}</strong></p>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead>
+          <tr>
+            <th style="padding:6px;border:1px solid #444;text-align:left;">Sektor</th>
+            <th style="padding:6px;border:1px solid #444;text-align:left;">Kecamatan</th>
+            <th style="padding:6px;border:1px solid #444;text-align:left;">Desa</th>
+            <th style="padding:6px;border:1px solid #444;text-align:left;">Nilai</th>
+            <th style="padding:6px;border:1px solid #444;text-align:left;">Pelapor</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  muatDashboardSideska();
+
+  const sendBtn = Array.from(document.querySelectorAll("button, input[type=submit]")).find((b) =>
+    /kirim data/i.test((b.textContent || b.value || "").trim())
+  );
+  if (!sendBtn || !supabaseClient) return;
+
+  sendBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    const selects = Array.from(document.querySelectorAll("select"));
+    const inputs = Array.from(document.querySelectorAll("input[type=text], input[type=number], input:not([type])")).filter(
+      (i) => !["email", "password"].includes((i.id || "").toLowerCase()) && !["email", "password"].includes((i.type || "").toLowerCase())
+    );
+
+    const sektor = selects[0]?.value?.trim() || "";
+    const kecamatan = selects[1]?.value?.trim() || "";
+    const desa = inputs[0]?.value?.trim() || "";
+    const nilaiRaw = inputs[1]?.value?.trim() || "";
+    const pelapor = inputs[2]?.value?.trim() || "";
+
+    if (!desa || !nilaiRaw) {
+      alert("Lengkapi minimal Desa dan Nilai terlebih dahulu.");
+      return;
+    }
+
+    const nilai = Number(nilaiRaw);
+    const payload = {
+      sektor,
+      kecamatan,
+      desa,
+      nilai: Number.isNaN(nilai) ? nilaiRaw : nilai,
+      pelapor,
+    };
+
+    const { error } = await supabaseClient.from(SIDESKA_TABLE).insert([payload]);
+    if (error) {
+      alert("Gagal Kirim Data: " + error.message);
+      return;
+    }
+
+    alert("Data berhasil dikirim!");
+    if (inputs[0]) inputs[0].value = "";
+    if (inputs[1]) inputs[1].value = "";
+    if (inputs[2]) inputs[2].value = "";
+    await muatDashboardSideska();
+  });
+});
