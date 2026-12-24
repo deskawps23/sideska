@@ -1,27 +1,18 @@
-const firebaseConfig = {
-  apiKey: "AIzaSyCkavNYNV4dWSozYbmCvbgNGci2D3Mb424",
-  authDomain: "si-deska-wps.firebaseapp.com",
-  databaseURL: "https://si-deska-wps-default-rtdb.firebaseio.com",
-  projectId: "si-deska-wps",
-  storageBucket: "si-deska-wps.appspot.com",
-  messagingSenderId: "595163960871",
-  appId: "1:595163960871:web:40a884615f28556ed6e002"
-};
+const SUPABASE_URL = "TEMPEL_URL_SUPABASE";
+const SUPABASE_ANON_KEY = "TEMPEL_ANON_KEY";
 
-// Inisialisasi Firebase
-if (!firebase.apps.length) {
-  firebase.initializeApp(firebaseConfig);
-}
-
-const auth = firebase.auth();
+const supabaseClient =
+  window.supabase && typeof window.supabase.createClient === "function"
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
 
 document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.querySelector("#login-form");
 
   if (loginForm) {
-    loginForm.addEventListener("submit", (e) => {
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      
+
       const emailInput = document.querySelector("#email");
       const passwordInput = document.querySelector("#password");
 
@@ -30,17 +21,23 @@ document.addEventListener("DOMContentLoaded", () => {
       const email = emailInput.value.trim();
       const password = passwordInput.value.trim();
 
-      auth.signInWithEmailAndPassword(email, password)
-        .then((userCredential) => {
-          alert("Login Berhasil!");
-          
-          // Alih-alih menyembunyikan dengan cara yang merusak layout, 
-          // kita arahkan halaman untuk memuat ulang ke tampilan bersih atau reload
-          window.location.reload();
-        })
-        .catch((error) => {
-          alert("Gagal Masuk: " + error.message);
-        });
+      if (!supabaseClient) {
+        alert("Gagal Masuk: SDK Supabase belum dimuat.");
+        return;
+      }
+
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (error) {
+        alert("Gagal Masuk: " + error.message);
+        return;
+      }
+
+      alert("Login Berhasil!");
+      window.location.reload();
     });
   }
 });
