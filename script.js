@@ -1,5 +1,5 @@
-const SUPABASE_URL = "TEMPEL_URL_SUPABASE";
-const SUPABASE_ANON_KEY = "TEMPEL_ANON_KEY";
+const SUPABASE_URL = "https://czwatkliqgjzzyffmwsd.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ZudJCe4wev2Em49w1Hdr4w_xchRPlgY";
 
 const supabaseClient =
   window.supabase && typeof window.supabase.createClient === "function"
